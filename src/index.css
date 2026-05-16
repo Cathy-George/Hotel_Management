@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-text-main font-sans antialiased selection:bg-brand-primary selection:text-white;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-dark-card/80 backdrop-blur-xl border border-white/5 shadow-glass rounded-2xl;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-dark-input border border-white/10 rounded-xl text-text-main focus:ring-2 focus:ring-brand-primary focus:border-brand-primary transition-all outline-none placeholder-text-muted;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-primary to-brand-secondary text-white py-3 px-6 rounded-xl font-semibold shadow-glow hover:shadow-[0_0_25px_rgba(37,99,235,0.8)] transition-all transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-input rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600;
+}
